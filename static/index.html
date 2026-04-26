@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemma4 Chat - FastAPI</title>
+    <link rel="stylesheet" href="/static/css/chat.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>Gemma4 Chat</span>
+          </div>
+          <div class="status">
+            <div class="status-indicator" id="statusIndicator">
+              <div class="status-dot"></div>
+              <span id="statusText">Connecting...</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Container -->
+      <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome-message">
+            <div class="bot-avatar">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="message-content">
+              <div class="message-header">
+                <span class="sender-name">Gemma4</span>
+                <span class="message-time">Just now</span>
+              </div>
+              <div class="message-text">
+                Hello! I'm Gemma4, your AI assistant powered by Google's latest
+                language model. How can I help you today?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div
+          class="typing-indicator"
+          id="typingIndicator"
+          style="display: none"
+        >
+          <div class="bot-avatar">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-container">
+        <div class="input-wrapper">
+          <textarea
+            id="messageInput"
+            placeholder="Type your message here..."
+            rows="1"
+            maxlength="2000"
+          ></textarea>
+          <button id="sendButton" class="send-button" disabled>
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="input-footer">
+          <div class="char-count"><span id="charCount">0</span>/2000</div>
+          <div class="model-info">Powered by Gemma4 via Ollama</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/chat.js"></script>
+  </body>
+</html>

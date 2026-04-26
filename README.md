@@ -38,6 +38,19 @@ A FastAPI application that integrates with Ollama's Gemma4 model running locally
 
 The API will be available at `http://localhost:8000`
 
+## 🚀 Quick Start with Chat UI
+
+The easiest way to test your Gemma4 integration is through the built-in chat interface:
+
+```bash
+# Option 1: Start server and open chat automatically
+python chat_launcher.py --server
+
+# Option 2: Start server manually, then open chat
+python main.py
+# Then visit: http://localhost:8000/static/index.html
+```
+
 ## API Endpoints
 
 ### Health Check
@@ -62,6 +75,37 @@ The API will be available at `http://localhost:8000`
 ### List Models
 
 - **GET** `/api/llm/models` - List all available Ollama models
+
+## 💬 Chat Interface
+
+A modern, responsive web-based chat interface is included for easy testing:
+
+### Features
+- **Real-time chat** with Gemma4 model
+- **Modern UI** inspired by Gemini/Claude/ChatGPT
+- **Typing indicators** and smooth animations
+- **Connection status** monitoring
+- **Responsive design** for mobile and desktop
+- **Message history** with timestamps
+- **Error handling** with user-friendly messages
+
+### Accessing the Chat UI
+
+1. **Via Launcher (Recommended):**
+   ```bash
+   python chat_launcher.py --server
+   ```
+
+2. **Manual Access:**
+   - Start server: `python main.py`
+   - Open browser: `http://localhost:8000/static/index.html`
+
+3. **Direct API Testing:**
+   ```bash
+   curl -X POST "http://localhost:8000/api/llm/chat" \
+        -H "Content-Type: application/json" \
+        -d '{"message": "Hello Gemma4!"}'
+   ```
 
 ## Project Structure
 

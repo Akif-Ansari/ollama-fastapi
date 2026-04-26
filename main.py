@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 import sys
 import os
@@ -40,6 +41,9 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+# Mount static files
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 # Add CORS middleware
 app.add_middleware(
     CORSMiddleware,
@@ -59,7 +63,17 @@ async def root():
     return {
         "message": "FastAPI with Ollama Gemma4 Integration",
         "docs": "/docs",
+        "chat_ui": "/chat",
         "health": "/api/llm/health"
+    }
+
+
+@app.get("/chat")
+async def chat_ui():
+    """Serve the chat interface"""
+    return {
+        "message": "Chat interface available at /static/index.html",
+        "direct_link": "/static/index.html"
     }
 
 
